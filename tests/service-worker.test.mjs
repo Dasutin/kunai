@@ -5,7 +5,7 @@ import vm from 'node:vm';
 
 test('service worker bypasses live API requests and removes the old API cache', async () => {
   const listeners = new Map();
-  const names = new Set(['kunai-static-v2', 'kunai-static-v3']);
+  const names = new Set(['kunai-static-v2', 'kunai-static-v3', 'kunai-static-v4']);
   const context = {
     self: {
       location: { origin: 'http://localhost' },
@@ -30,5 +30,5 @@ test('service worker bypasses live API requests and removes the old API cache', 
   let activated;
   listeners.get('activate')({ waitUntil: (promise) => { activated = promise; } });
   await activated;
-  assert.deepEqual([...names], ['kunai-static-v3']);
+  assert.deepEqual([...names], ['kunai-static-v4']);
 });

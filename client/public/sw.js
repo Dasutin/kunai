@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kunai-static-v3';
+const CACHE_NAME = 'kunai-static-v4';
 const OFFLINE_URLS = [
   '/manifest.webmanifest',
   '/favicon.png',
